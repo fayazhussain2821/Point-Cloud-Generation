@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1330" viewBox="0 0 1700 1330"><defs><marker id="a_g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#495057"/></marker><marker id="a_b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b5bdb"/></marker><marker id="a_gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b8a3e"/></marker><marker id="a_o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker><marker id="a_p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7048e8"/></marker><marker id="a_s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#868e96"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/><text x="26" y="38" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="22" font-weight="bold" fill="#212529" text-anchor="start">PointPTv3XAttn = PTv3 backbone + cross-attention conditioning + flow matching  (--model ptv3_xattn, 13.61M)</text>
+<text x="26" y="78" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#3b5bdb" text-anchor="start">FLOW MATCHING (same for all models)</text>
+<rect x="26" y="96" width="338" height="64" rx="9" fill="#e8effc" stroke="#3b5bdb" stroke-width="2"/>
+<text x="195.0" y="125.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">TRAINING step</text>
+<text x="195.0" y="142.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">x, y ~ ShapeSampler (random class, augmented)</text>
+<rect x="26" y="184" width="338" height="64" rx="9" fill="#e8effc" stroke="#3b5bdb" stroke-width="2"/>
+<text x="195.0" y="213.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">t ~ U(0,1), eps ~ N(0,I)</text>
+<text x="195.0" y="230.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">z = t·x + (1−t)·eps   (t=0 noise, t=1 data)</text>
+<rect x="26" y="272" width="338" height="52" rx="9" fill="#e8effc" stroke="#3b5bdb" stroke-width="2"/>
+<text x="195.0" y="295.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">label dropout 10%</text>
+<text x="195.0" y="312.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">y → null class (for CFG)</text>
+<rect x="26" y="390" width="338" height="74" rx="9" fill="#e8effc" stroke="#3b5bdb" stroke-width="2"/>
+<text x="195.0" y="415.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">to_velocity(out, z, t)</text>
+<text x="195.0" y="432.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">pred = x | eps | v  →  velocity</text>
+<text x="195.0" y="449.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">t clamped at 0.05</text>
+<rect x="26" y="488" width="338" height="52" rx="9" fill="#e8effc" stroke="#3b5bdb" stroke-width="2"/>
+<text x="195.0" y="519.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">loss = MSE(v_pred, v),  v = x − eps</text>
+<rect x="26" y="585" width="338" height="110" rx="9" fill="#e8effc" stroke="#3b5bdb" stroke-width="2"/>
+<text x="195.0" y="620.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">SAMPLING (after training)</text>
+<text x="195.0" y="637.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">eps ~ N → 50 Heun steps, t: 0 → 1 (Euler last)</text>
+<text x="195.0" y="654.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">cfg 1.0 = no guidance</text>
+<text x="195.0" y="671.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">EMA weights; z(1) = generated cloud</text>
+<polyline points="195,160 195,184" fill="none" stroke="#3b5bdb" stroke-width="2" marker-end="url(#a_b)"/>
+<polyline points="195,248 195,272" fill="none" stroke="#3b5bdb" stroke-width="2" marker-end="url(#a_b)"/>
+<polyline points="195,464 195,488" fill="none" stroke="#3b5bdb" stroke-width="2" marker-end="url(#a_b)"/>
+<rect x="416" y="66" width="1268" height="1244" rx="12" fill="none" stroke="#adb5bd" stroke-width="2"/>
+<text x="442" y="100" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#495057" text-anchor="start">network net(z_t, t, y)</text>
+<rect x="442" y="120" width="300" height="54" rx="9" fill="#ffffff" stroke="#212529" stroke-width="2.6"/>
+<text x="592.0" y="152.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">z_t (B, 256, 2) coords</text>
+<rect x="442" y="196" width="300" height="54" rx="9" fill="#f1f3f5" stroke="#495057" stroke-width="2"/>
+<text x="592.0" y="228.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">FourierEmbed(8) + Linear → 64</text>
+<rect x="442" y="272" width="300" height="52" rx="9" fill="#f1f3f5" stroke="#495057" stroke-width="2"/>
+<text x="592.0" y="294.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="bold" fill="#343a40" text-anchor="middle">Serialize: Z, Z-trans, Hilbert, Hilbert-trans</text>
+<text x="592.0" y="311.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">(curve order cycles per block, shuffled in training)</text>
+<rect x="442" y="346" width="300" height="46" rx="9" fill="#f1f3f5" stroke="#495057" stroke-width="2"/>
+<text x="592.0" y="374.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">stem Linear 64 + LN + GELU</text>
+<polyline points="592.0,174 592.0,196" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<polyline points="592.0,250 592.0,272" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<polyline points="592.0,324 592.0,346" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<polyline points="592.0,392 592.0,414" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<text x="442" y="408" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2b8a3e" text-anchor="start">ENCODER</text>
+<text x="792" y="408" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2b8a3e" text-anchor="start">DECODER (dashed = skip from encoder)</text>
+<rect x="442" y="414" width="300" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="592.0" y="435.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Enc stage 1: 2× XAttnBlock</text>
+<text x="592.0" y="452.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">width 64, 256 pts</text>
+<text x="592.0" y="469.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">2 heads self-attn, 4 heads cross-attn</text>
+<polyline points="592.0,480 592.0,500" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<rect x="442" y="500" width="300" height="46" rx="9" fill="#ffe3e3" stroke="#c92a2a" stroke-width="2"/>
+<text x="592.0" y="519.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="bold" fill="#343a40" text-anchor="middle">SerializedPool: pairs along Z-curve</text>
+<text x="592.0" y="536.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">Linear + LN + GELU, max feat, mean coord</text>
+<polyline points="592.0,546 592.0,562" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<rect x="442" y="562" width="300" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="592.0" y="583.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Enc stage 2: 2× XAttnBlock</text>
+<text x="592.0" y="600.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">width 128, 128 pts</text>
+<text x="592.0" y="617.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">4 heads self-attn, 8 heads cross-attn</text>
+<polyline points="592.0,628 592.0,648" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<rect x="442" y="648" width="300" height="46" rx="9" fill="#ffe3e3" stroke="#c92a2a" stroke-width="2"/>
+<text x="592.0" y="667.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="bold" fill="#343a40" text-anchor="middle">SerializedPool: pairs along Z-curve</text>
+<text x="592.0" y="684.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">Linear + LN + GELU, max feat, mean coord</text>
+<polyline points="592.0,694 592.0,710" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<rect x="442" y="710" width="300" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="592.0" y="731.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Enc stage 3: 2× XAttnBlock</text>
+<text x="592.0" y="748.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">width 256, 64 pts</text>
+<text x="592.0" y="765.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">8 heads self-attn, 16 heads cross-attn</text>
+<polyline points="592.0,776 592.0,796" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<rect x="442" y="796" width="300" height="46" rx="9" fill="#ffe3e3" stroke="#c92a2a" stroke-width="2"/>
+<text x="592.0" y="815.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="bold" fill="#343a40" text-anchor="middle">SerializedPool: pairs along Z-curve</text>
+<text x="592.0" y="832.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">Linear + LN + GELU, max feat, mean coord</text>
+<polyline points="592.0,842 592.0,858" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<rect x="442" y="858" width="300" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="592.0" y="879.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Enc stage 4: 2× XAttnBlock</text>
+<text x="592.0" y="896.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">width 512, 32 pts</text>
+<text x="592.0" y="913.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">16 heads self-attn, 32 heads cross-attn</text>
+<rect x="792" y="414" width="262" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="923.0" y="443.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Unpool + Dec stage 1</text>
+<text x="923.0" y="460.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">1× XAttnBlock, width 64</text>
+<polyline points="742,447 792,447" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6,5" />
+<polyline points="923.0,562 923.0,480" fill="none" stroke="#2b8a3e" stroke-width="2" marker-end="url(#a_gr)"/>
+<rect x="792" y="562" width="262" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="923.0" y="591.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Unpool + Dec stage 2</text>
+<text x="923.0" y="608.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">1× XAttnBlock, width 128</text>
+<polyline points="742,595 792,595" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6,5" />
+<polyline points="923.0,710 923.0,628" fill="none" stroke="#2b8a3e" stroke-width="2" marker-end="url(#a_gr)"/>
+<rect x="792" y="710" width="262" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="923.0" y="739.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Unpool + Dec stage 3</text>
+<text x="923.0" y="756.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">1× XAttnBlock, width 256</text>
+<polyline points="742,743 792,743" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6,5" />
+<polyline points="923.0,858 923.0,776" fill="none" stroke="#2b8a3e" stroke-width="2" marker-end="url(#a_gr)"/>
+<rect x="792" y="858" width="262" height="66" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="923.0" y="896.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">bottom: 512 @ 32 pts</text>
+<polyline points="742,891 792,891" fill="none" stroke="#2b8a3e" stroke-width="2" marker-end="url(#a_gr)"/>
+<polyline points="1054,447 1072,447 1072,994" fill="none" stroke="#2b8a3e" stroke-width="2" marker-end="url(#a_gr)"/>
+<rect x="800" y="120" width="150" height="46" rx="9" fill="#ffffff" stroke="#212529" stroke-width="2.6"/>
+<text x="875.0" y="148.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">t</text>
+<rect x="990" y="120" width="150" height="46" rx="9" fill="#ffffff" stroke="#212529" stroke-width="2.6"/>
+<text x="1065.0" y="148.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">y</text>
+<rect x="785" y="190" width="180" height="58" rx="9" fill="#fff3bf" stroke="#e8590c" stroke-width="2"/>
+<text x="875.0" y="215.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">TimestepEmbedder</text>
+<text x="875.0" y="232.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">→ 1 time token (256)</text>
+<rect x="975" y="190" width="190" height="58" rx="9" fill="#fff3bf" stroke="#e8590c" stroke-width="2"/>
+<text x="1070.0" y="215.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">ClassTokens (+ null class)</text>
+<text x="1070.0" y="232.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">→ 4 class tokens (4×256)</text>
+<polyline points="875,166 875,190" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#a_o)"/>
+<polyline points="1065,166 1065,190" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#a_o)"/>
+<rect x="810" y="278" width="340" height="62" rx="9" fill="#f3e8ff" stroke="#7048e8" stroke-width="2"/>
+<text x="980.0" y="305.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">ctx = LayerNorm([t_tok, y_1 … y_4])</text>
+<text x="980.0" y="322.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">(B, 5, 256): 5 condition tokens</text>
+<polyline points="875,248 875,278" fill="none" stroke="#7048e8" stroke-width="2" marker-end="url(#a_p)"/>
+<polyline points="1065,248 1065,278" fill="none" stroke="#7048e8" stroke-width="2" marker-end="url(#a_p)"/>
+<polyline points="1150,309 1196,309 1196,820 1222,820" fill="none" stroke="#7048e8" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#a_p)"/>
+<rect x="1222" y="404" width="446" height="300" rx="12" fill="#f8f9fa" stroke="#2b8a3e" stroke-width="2"/>
+<text x="1238" y="430" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#2b8a3e" text-anchor="start">XAttnBlock (one block)</text>
+<rect x="1240" y="446" width="410" height="46" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="1445.0" y="473.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#343a40" text-anchor="middle">xCPE: 3×3 depthwise conv on grid → residual add</text>
+<rect x="1240" y="508" width="410" height="46" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="1445.0" y="535.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#343a40" text-anchor="middle">LayerNorm → PatchAttention (curve order, patch 256) → residual</text>
+<rect x="1240" y="570" width="410" height="46" rx="9" fill="#f3e8ff" stroke="#7048e8" stroke-width="2"/>
+<text x="1445.0" y="597.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#343a40" text-anchor="middle">LayerNorm → CROSS-ATTENTION to ctx → residual add</text>
+<rect x="1240" y="632" width="410" height="46" rx="9" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="1445.0" y="659.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#343a40" text-anchor="middle">LayerNorm → MLP 4× → residual add</text>
+<rect x="1222" y="730" width="446" height="200" rx="9" fill="#f3e8ff" stroke="#7048e8" stroke-width="2"/>
+<text x="1445.0" y="793.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">Cross-attention (new)</text>
+<text x="1445.0" y="810.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">Q = Linear(points)  (B, N, D)     K, V = Linear(ctx)  (B, 5, D)</text>
+<text x="1445.0" y="827.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">each point: softmax over the 5 tokens</text>
+<text x="1445.0" y="844.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">→ every point takes its own mix of time and class</text>
+<text x="1445.0" y="861.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">heads of 16 channels (D/16 heads)</text>
+<text x="1445.0" y="878.0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">output Linear zero-init → block starts as identity</text>
+<text x="1222" y="952" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#7048e8" text-anchor="start">ctx goes to EVERY block (encoder + decoder)</text>
+<text x="1222" y="974" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#7048e8" text-anchor="start">no adaLN anywhere: t and y enter only here</text>
+<rect x="752" y="996" width="340" height="60" rx="9" fill="#f1f3f5" stroke="#495057" stroke-width="2"/>
+<text x="922.0" y="1022.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">Output head: LayerNorm + Linear (zero-init)</text>
+<text x="922.0" y="1039.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="normal" fill="#343a40" text-anchor="middle">no conditioning in the head</text>
+<rect x="752" y="1086" width="340" height="52" rx="9" fill="#ffffff" stroke="#212529" stroke-width="2.6"/>
+<text x="922.0" y="1117.5" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="bold" fill="#343a40" text-anchor="middle">output (B, 256, 2)</text>
+<polyline points="922,1056 922,1086" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#a_g)"/>
+<polyline points="752,1112 390,1112 390,427 366,427" fill="none" stroke="#3b5bdb" stroke-width="2" marker-end="url(#a_b)"/>
+<text x="442" y="1190" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#495057" text-anchor="start">Why 4 class tokens: with 1 token, softmax gives it weight 1 for every point → the same vector is added to all points (= a per-class bias).</text>
+<text x="442" y="1214" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#495057" text-anchor="start">Same as DiT paper Sec. 3.2 'cross-attention block': condition tokens as keys/values, an extra cross-attention layer after self-attention.</text>
+<text x="442" y="1238" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#495057" text-anchor="start">Pool: pairs of consecutive points on the Z-curve → max feature, mean coordinate.  256 → 128 → 64 → 32 points.  Unpool: copy to children + Linear(skip).</text>
+<text x="442" y="1262" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" font-weight="normal" fill="#495057" text-anchor="start">Backbone, xCPE, pooling and U-Net identical to ptv3 / ptv3_dit; only the conditioning differs.  Base ptv3 10.82M, ptv3_xattn 13.61M.</text></svg>
