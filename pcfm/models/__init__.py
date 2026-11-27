@@ -1,13 +1,15 @@
 """Maps a name (the --model flag) to a network."""
 
-MODEL_CHOICES = ["dit", "mlp", "ptv3", "ptv3_dit"]
+MODEL_CHOICES = ["dit", "mlp", "ptv3", "ptv3_dit", "ptv3_xattn", "ptv3_dit_xattn"]
 
 
 def build_model(kind, num_classes, dim=256, depth=8, heads=4, fourier=8, patch=64, grid_res=32, cond=None):
     """dit       point DiT (dim/depth/heads apply)
         mlp       per-point MLP (sanity check)
         ptv3      base PTv3, no conditioning inside the blocks (time/class only added to the input features)
-        ptv3_dit  PTv3 with DiT-style adaLN-Zero conditioning in every block """
+        ptv3_dit  PTv3 with DiT-style adaLN-Zero conditioning in every block
+        ptv3_xattn      PTv3, time + class through cross-attention in every block
+        ptv3_dit_xattn  PTv3, time through adaLN-Zero, class through cross-attention """
         
     if kind == "ptv3" and cond == "adaln":
         kind = "ptv3_dit"
@@ -23,4 +25,10 @@ def build_model(kind, num_classes, dim=256, depth=8, heads=4, fourier=8, patch=6
     if kind == "ptv3_dit":
         from pcfm.models.ptv3_dit import PointPTv3DiT
         return PointPTv3DiT(num_classes, fourier=fourier, patch=patch, grid_res=grid_res)
+    if kind == "ptv3_xattn":
+        from pcfm.models.ptv3_xattn import PointPTv3XAttn
+        return PointPTv3XAttn(num_classes, fourier=fourier, patch=patch, grid_res=grid_res)
+    if kind == "ptv3_dit_xattn":
+        from pcfm.models.ptv3_xattn import PointPTv3DiTXAttn
+        return PointPTv3DiTXAttn(num_classes, fourier=fourier, patch=patch, grid_res=grid_res)
     raise ValueError(f"unknown model '{kind}', choose from {MODEL_CHOICES}")

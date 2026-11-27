@@ -42,7 +42,7 @@ def test_model(kind):
         print(f"model {kind}: output shape {tuple(m(x, t, y).shape)}, {count(m):.2f}M parameters")
         return
     for name, p in m.named_parameters():                              # undo the zero-init of gates / head for the checks
-        if "ada" in name or name.startswith("head") or name.startswith("out."):
+        if "ada" in name or "xattn.proj" in name or name.startswith("head") or name.startswith("out."):
             torch.nn.init.normal_(p, std=0.1)
     out = m(x, t, y)
     assert out.shape == (2, 256, 2) and out.abs().max() > 0
@@ -65,7 +65,7 @@ def test_legacy_name():
 
 if __name__ == "__main__":
     test_serialization(); test_hilbert_adjacent()
-    for k in ("dit", "mlp", "ptv3", "ptv3_dit"):
+    for k in ("dit", "mlp", "ptv3", "ptv3_dit", "ptv3_xattn", "ptv3_dit_xattn"):
         test_model(k)
     test_legacy_name()
     print("all tests passed")
