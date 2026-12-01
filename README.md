@@ -15,8 +15,6 @@ Time and class enter through cross-attention in every block.
 Time enters through adaLN-Zero, class through cross-attention, in every block.
 ![PTv3 + DiT split architecture](runs/visual/ptv3_dit_xattn.png)
 
-Diagrams of the two cross-attention models are generated with `python make_diagrams.py`.
-
 ## Model settings:
 1. Data: 256 points, full rotation, scale 0.6 - 1.0, translation ±0.3, jitter 0.01
 2. Flow matching: clamp 0.05, label dropout 0.1

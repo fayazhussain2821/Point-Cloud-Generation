@@ -20,85 +20,122 @@ Cross-attention block (both new models, every encoder and decoder block):
 - PTv3+XAttn: condition tokens = [time token, 4 class tokens] (5 tokens), LayerNorm. No adaLN anywhere.
 - Split: condition tokens = 4 class tokens. Time goes through adaLN-Zero (shift, scale, gate on xCPE, attention and MLP) as in `ptv3_dit`.
 
-All runs: 30k steps, batch 128, lr 1e-4, EMA 0.999, 8 default shapes, 256 points, patch 256 (global attention), one seed.
-Evaluation: 128 clouds per class, 50 Heun steps, no guidance (cfg 1.0).
+Training is identical to the other runs: 30k steps, batch 128, lr 1e-4, EMA 0.999, 8 default shapes, 256 points, patch 256 (global attention), training seed 0.
+Evaluation (same scripts as the other runs):
+- 128 clouds per class, 50 Heun steps, no guidance (cfg 1.0)
+- 5 noise seeds scored by mean ± std
+- Classifier accuracy with the same classifier (trained with fixed seeds, 1.0 on real clouds)
 
 **Real vs real (best possible score):** MMD-CD 0.0098 · COV-CD 0.5986 · 1-NNA 0.4839 · class acc 0.7402 · NN-Chamfer 0.0098 · NN-EMD 0.1255
 
 Bold = best of the five models in each column.
 
-## Results
+## Evaluation results
 
 ### x-prediction
 
 | Model | MMD-CD ↓ | COV-CD ↑ | 1-NNA (0.5 ideal) | Class acc ↑ | NN-Chamfer ↓ | NN-EMD ↓ |
 |---|---|---|---|---|---|---|
-| DiT | 0.0107 | **0.5898** | 0.5127 | 0.7031 | 0.0104 | **0.1244** |
-| PTv3 | 0.0105 | 0.5742 | 0.5410 | 0.6943 | 0.0101 | 0.1284 |
-| PTv3+DiT | 0.0105 | **0.5898** | **0.5039** | 0.7100 | 0.0102 | 0.1288 |
-| PTv3+XAttn | **0.0101** | 0.5840 | 0.5122 | 0.7129 | **0.0099** | 0.1268 |
-| Split | 0.0105 | 0.5791 | 0.5332 | **0.7236** | 0.0104 | 0.1274 |
+| DiT | 0.0112 ± 0.0002 | 0.5867 ± 0.0095 | 0.5204 ± 0.0077 | 0.6959 ± 0.0094 | 0.0109 ± 0.0003 | **0.1268 ± 0.0007** |
+| PTv3 | 0.0104 ± 0.0001 | 0.5820 ± 0.0139 | 0.5309 ± 0.0096 | 0.6918 ± 0.0111 | 0.0102 ± 0.0002 | 0.1282 ± 0.0006 |
+| PTv3+DiT | 0.0105 ± 0.0002 | 0.5867 ± 0.0060 | 0.5224 ± 0.0153 | **0.7275 ± 0.0037** | 0.0104 ± 0.0001 | 0.1282 ± 0.0010 |
+| PTv3+XAttn | **0.0101 ± 0.0001** | **0.5945 ± 0.0091** | 0.5184 ± 0.0077 | 0.7184 ± 0.0050 | **0.0099 ± 0.0002** | 0.1274 ± 0.0010 |
+| Split | 0.0106 ± 0.0001 | 0.5932 ± 0.0108 | **0.5146 ± 0.0087** | 0.7234 ± 0.0135 | 0.0102 ± 0.0003 | 0.1278 ± 0.0008 |
+| *Real vs real* | *0.0098* | *0.5986* | *0.4839* | *0.7402* | *0.0098* | *0.1255* |
 
-- PTv3+XAttn has the best MMD and NN-Chamfer of all runs. Its NN-Chamfer (0.0099) is almost the real-vs-real value.
-- Against base PTv3, cross-attention improves every metric.
+- PTv3+XAttn has the lowest MMD and NN-Chamfer of all runs (NN-Chamfer 0.0099, real 0.0098).
 
 ### v-prediction
 
 | Model | MMD-CD ↓ | COV-CD ↑ | 1-NNA (0.5 ideal) | Class acc ↑ | NN-Chamfer ↓ | NN-EMD ↓ |
 |---|---|---|---|---|---|---|
-| DiT | 0.0110 | 0.5850 | 0.5181 | **0.7295** | 0.0108 | 0.1274 |
-| PTv3 | **0.0106** | **0.6074** | 0.5234 | 0.7041 | 0.0105 | 0.1271 |
-| PTv3+DiT | 0.0110 | 0.5723 | 0.5161 | 0.7217 | **0.0103** | 0.1261 |
-| PTv3+XAttn | 0.0108 | 0.5752 | 0.5278 | 0.7227 | 0.0104 | 0.1271 |
-| Split | 0.0107 | 0.5811 | **0.5083** | 0.7236 | 0.0105 | **0.1255** |
-
-- Split has the best 1-NNA and EMD (EMD equals real vs real).
-- Base PTv3 still has the best MMD and COV.
+| DiT | 0.0107 ± 0.0001 | 0.5887 ± 0.0186 | **0.5021 ± 0.0129** | 0.7217 ± 0.0111 | 0.0107 ± 0.0002 | 0.1268 ± 0.0009 |
+| PTv3 | 0.0107 ± 0.0003 | 0.5850 ± 0.0068 | 0.5181 ± 0.0183 | 0.7135 ± 0.0161 | 0.0106 ± 0.0003 | 0.1274 ± 0.0011 |
+| PTv3+DiT | 0.0108 ± 0.0004 | 0.5842 ± 0.0066 | 0.5137 ± 0.0142 | 0.7152 ± 0.0051 | 0.0108 ± 0.0003 | 0.1278 ± 0.0013 |
+| PTv3+XAttn | **0.0105 ± 0.0002** | 0.5898 ± 0.0030 | 0.5099 ± 0.0118 | 0.7260 ± 0.0142 | **0.0104 ± 0.0001** | 0.1267 ± 0.0007 |
+| Split | 0.0106 ± 0.0001 | **0.5906 ± 0.0090** | 0.5108 ± 0.0110 | **0.7277 ± 0.0127** | **0.0104 ± 0.0002** | **0.1261 ± 0.0011** |
+| *Real vs real* | *0.0098* | *0.5986* | *0.4839* | *0.7402* | *0.0098* | *0.1255* |
 
 ### eps-prediction
 
 | Model | MMD-CD ↓ | COV-CD ↑ | 1-NNA (0.5 ideal) | Class acc ↑ | NN-Chamfer ↓ | NN-EMD ↓ |
 |---|---|---|---|---|---|---|
-| DiT | 0.0120 | 0.5791 | 0.5371 | 0.6641 | 0.0120 | 0.1328 |
-| PTv3 | 0.0107 | **0.6035** | 0.5410 | 0.6367 | 0.0113 | 0.1310 |
-| PTv3+DiT | 0.0107 | 0.5957 | 0.5210 | 0.7217 | 0.0106 | 0.1293 |
-| PTv3+XAttn | **0.0106** | 0.5928 | 0.5112 | **0.7334** | **0.0105** | 0.1290 |
-| Split | **0.0106** | 0.5889 | **0.5078** | 0.7227 | 0.0107 | **0.1275** |
-
-- Largest single change in the study: class accuracy of base PTv3 rises from 0.6367 to 0.7334 with cross-attention.
-- Both cross-attention models are best or tied on every metric except COV.
+| DiT | 0.0117 ± 0.0003 | 0.5801 ± 0.0137 | 0.5293 ± 0.0133 | 0.6809 ± 0.0106 | 0.0118 ± 0.0004 | 0.1310 ± 0.0015 |
+| PTv3 | 0.0111 ± 0.0002 | 0.5883 ± 0.0105 | 0.5571 ± 0.0033 | 0.6287 ± 0.0207 | 0.0116 ± 0.0001 | 0.1313 ± 0.0009 |
+| PTv3+DiT | 0.0108 ± 0.0001 | **0.5998 ± 0.0082** | **0.5147 ± 0.0136** | 0.7105 ± 0.0109 | 0.0107 ± 0.0002 | 0.1284 ± 0.0007 |
+| PTv3+XAttn | **0.0106 ± 0.0002** | 0.5881 ± 0.0039 | 0.5330 ± 0.0111 | **0.7160 ± 0.0068** | **0.0104 ± 0.0002** | 0.1279 ± 0.0008 |
+| Split | 0.0107 ± 0.0002 | 0.5875 ± 0.0145 | 0.5210 ± 0.0076 | 0.7105 ± 0.0102 | 0.0106 ± 0.0001 | **0.1278 ± 0.0017** |
+| *Real vs real* | *0.0098* | *0.5986* | *0.4839* | *0.7402* | *0.0098* | *0.1255* |
 
 ### Average over x, v, eps
 
-| Model | Params | MMD-CD ↓ | COV-CD ↑ | 1-NNA | Class acc ↑ | NN-Chamfer ↓ | NN-EMD ↓ |
+| Model | Params | MMD-CD ↓ | COV-CD ↑ | 1-NNA (0.5 ideal) | Class acc ↑ | NN-Chamfer ↓ | NN-EMD ↓ |
 |---|---|---|---|---|---|---|---|
-| DiT | 15.2M | 0.0112 | 0.5846 | 0.5226 | 0.6989 | 0.0111 | 0.1282 |
-| PTv3 | 10.82M | 0.0106 | **0.5950** | 0.5351 | 0.6784 | 0.0106 | 0.1288 |
-| PTv3+DiT | 15.09M | 0.0107 | 0.5859 | **0.5137** | 0.7178 | 0.0104 | 0.1281 |
-| PTv3+XAttn | 13.61M | **0.0105** | 0.5840 | 0.5171 | 0.7230 | **0.0103** | 0.1276 |
-| Split | 17.89M | 0.0106 | 0.5830 | 0.5164 | **0.7233** | 0.0105 | **0.1268** |
+| DiT | 15.2M | 0.0112 | 0.5852 | 0.5173 | 0.6995 | 0.0111 | 0.1282 |
+| PTv3 | 10.82M | 0.0107 | 0.5851 | 0.5354 | 0.6780 | 0.0108 | 0.1290 |
+| PTv3+DiT | 15.09M | 0.0107 | 0.5902 | 0.5169 | 0.7177 | 0.0106 | 0.1281 |
+| PTv3+XAttn | 13.61M | **0.0104** | **0.5908** | 0.5204 | 0.7201 | **0.0102** | 0.1273 |
+| Split | 17.89M | 0.0106 | 0.5904 | **0.5155** | **0.7205** | 0.0104 | **0.1272** |
+| *Real vs real* | | *0.0098* | *0.5986* | *0.4839* | *0.7402* | *0.0098* | *0.1255* |
 
-- Cross-attention mostly helps class accuracy: base PTv3 0.678 -> PTv3+XAttn 0.723, above PTv3+DiT (0.718).
-- With cross-attention, class accuracy barely depends on the prediction target (0.71-0.73 for x, v and eps). The other models lose the most with eps.
-- 1-NNA of PTv3 improves from 0.535 to 0.517, level with PTv3+DiT.
-- COV is the one metric cross-attention does not improve. Base PTv3 stays best.
-- Split and PTv3+XAttn are level on average, so time through adaLN-Zero adds little on top of cross-attention, at 4.3M more parameters.
-- One seed per run and most differences are in the third decimal. Only the class-accuracy gain is clearly larger than run-to-run noise.
+- These distance metrics barely separate the PTv3 models with per-block conditioning (PTv3+DiT, PTv3+XAttn, Split). Most differences are within one std.
+- PTv3+XAttn has the best average MMD, COV and NN-Chamfer.
+- Both cross-attention models lift the nearest-reference class accuracy of base PTv3 from 0.678 to 0.720, level with PTv3+DiT (0.718).
 
-### Per-class MMD-CD
+### Per-class MMD-CD (mean over 5 seeds)
 
 | Run | triangle | square | rectangle | pentagon | hexagon | circle | star | cross |
 |---|---|---|---|---|---|---|---|---|
-| PTv3+XAttn x | **0.01255** | **0.00954** | **0.01473** | 0.00826 | **0.00735** | **0.00677** | 0.00900 | 0.01261 |
-| PTv3+XAttn v | 0.01460 | 0.01034 | 0.01492 | 0.00890 | 0.00818 | 0.00764 | 0.00909 | 0.01272 |
-| PTv3+XAttn eps | 0.01290 | 0.01044 | 0.01594 | **0.00820** | 0.00884 | 0.00757 | **0.00888** | **0.01208** |
+| PTv3+XAttn x | **0.01287** | **0.00978** | **0.01509** | **0.00827** | **0.00735** | **0.00687** | **0.00851** | **0.01223** |
+| PTv3+XAttn v | 0.01343 | 0.01021 | 0.01580 | 0.00849 | 0.00778 | 0.00704 | 0.00876 | 0.01278 |
+| PTv3+XAttn eps | 0.01316 | 0.01013 | 0.01511 | 0.00859 | 0.00795 | 0.00777 | 0.00901 | 0.01286 |
 
 | Run | triangle | square | rectangle | pentagon | hexagon | circle | star | cross |
 |---|---|---|---|---|---|---|---|---|
-| Split x | **0.01344** | **0.01022** | 0.01600 | 0.00891 | 0.00769 | **0.00690** | 0.00894 | **0.01196** |
-| Split v | 0.01602 | 0.01115 | **0.01407** | 0.00871 | **0.00742** | 0.00713 | 0.00854 | 0.01258 |
-| Split eps | 0.01382 | 0.01063 | 0.01572 | **0.00819** | 0.00778 | 0.00734 | **0.00822** | 0.01293 |
+| Split x | **0.01370** | **0.01029** | 0.01593 | **0.00860** | **0.00785** | **0.00711** | 0.00865 | 0.01272 |
+| Split v | 0.01374 | 0.01061 | **0.01540** | 0.00874 | 0.00788 | 0.00716 | 0.00909 | **0.01238** |
+| Split eps | 0.01409 | 0.01058 | 0.01554 | 0.00861 | 0.00838 | 0.00748 | **0.00859** | 0.01257 |
 
 - Same pattern as the other models: rectangle, triangle and cross are the hardest shapes, circle and hexagon the easiest.
 
-Metrics are explained in the legend of [README.md](README.md).
+## Confusion matrix (classifier accuracy)
+
+- Same classifier as for the other runs (trained on augmented real clouds, 1.0 on real clouds).
+- 128 clouds per class × 5 noise seeds, matrix counts summed over the seeds (640 clouds per class).
+
+| Model | x | v | eps | average |
+|---|---|---|---|---|
+| DiT | 0.9383 ± 0.0088 | 0.9764 ± 0.0053 | 0.9221 ± 0.0083 | 0.9456 |
+| PTv3 | 0.8992 ± 0.0044 | 0.9414 ± 0.0090 | 0.6168 ± 0.0221 | 0.8191 |
+| PTv3+DiT | **0.9836 ± 0.0033** | 0.9785 ± 0.0054 | 0.9611 ± 0.0068 | 0.9744 |
+| PTv3+XAttn | 0.9664 ± 0.0034 | 0.9705 ± 0.0055 | 0.8141 ± 0.0171 | 0.9170 |
+| Split | 0.9799 ± 0.0052 | **0.9863 ± 0.0012** | **0.9748 ± 0.0039** | **0.9803** |
+
+| Run | top 3 mix-ups |
+|---|---|
+| PTv3+XAttn x | circle → hexagon (69), pentagon → square (25), hexagon → pentagon (16) |
+| PTv3+XAttn v | circle → hexagon (61), hexagon → pentagon (19), pentagon → square (13) |
+| PTv3+XAttn eps | **pentagon → square (152)**, **hexagon → square (95)**, **hexagon → pentagon (95)** |
+
+| Run | top 3 mix-ups |
+|---|---|
+| Split x | circle → hexagon (42), pentagon → hexagon (18), pentagon → square (7) |
+| Split v | circle → hexagon (37), rectangle → triangle (5), hexagon → pentagon (4) |
+| Split eps | circle → hexagon (49), hexagon → pentagon (15), cross → star (9) |
+
+- **Split v is the best run of all 15** (0.986 ± 0.001), and Split eps (0.975) is the best eps run by a clear margin (PTv3+DiT eps 0.961).
+- **Split is the most robust to the prediction space:** 0.975–0.986, against 0.961–0.984 for PTv3+DiT.
+- **PTv3+XAttn fixes most of base PTv3** (average 0.819 → 0.917, eps 0.617 → 0.814) but stays below PTv3+DiT, mainly because eps is still weak. Its eps errors go towards shapes with fewer sides (pentagon/hexagon/circle → square).
+- **Circle → hexagon is the leading mix-up of every good run**, as for PTv3+DiT. Split has slightly fewer (37–49) than PTv3+DiT (44–55).
+
+## Observations
+
+- Classifier accuracy is the metric that separates the models. MMD, COV and EMD barely do.
+- **Time through adaLN-Zero matters, class through cross-attention helps on top:**
+  1. Split (time adaLN, class cross-attention) 0.980
+  2. PTv3+DiT (time and class adaLN) 0.974
+  3. PTv3+XAttn (time and class cross-attention) 0.917
+  4. PTv3 (time and class at the input) 0.819
+- Without adaLN for time (PTv3+XAttn), eps-prediction fails most. The noise level is the same for every point, and a global modulation passes it to every block more reliably than a token the points must attend to.
+- Split costs 2.8M parameters more than PTv3+DiT (17.89M vs 15.09M), so part of the small gain may come from capacity.
+- One training seed per model. The std is over noise seeds only and does not include training-seed variance.
